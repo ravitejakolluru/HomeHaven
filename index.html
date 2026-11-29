@@ -17,23 +17,23 @@
     <div class="container">
       <!-- Brand link always routes back to the home page. -->
       <a class="navbar-brand fw-bold" href="#home" data-route="home">Home<span>Haven</span></a>
-      <!-- Hamburger button toggles the Bootstrap collapse menu on mobile. -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <div class="navbar-actions d-flex align-items-center gap-2 ms-auto order-lg-3">
+        <button class="btn btn-outline-dark btn-sm cart-toggle" type="button" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Open shopping cart">
+          Cart <span class="badge text-bg-dark ms-1" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <!-- Hamburger button toggles the Bootstrap collapse menu on mobile. -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
       <!-- Main navigation links; data-route is read by script.js. -->
-      <div class="collapse navbar-collapse" id="mainNav">
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
           <li class="nav-item"><a class="nav-link active" href="#home" data-route="home">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#collections" data-route="collections">Collections</a></li>
           <li class="nav-item"><a class="nav-link" href="#about" data-route="about">Our Story</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact" data-route="contact">Contact</a></li>
           <li class="nav-item"><a class="btn btn-dark btn-sm px-3" href="#collections" data-route="collections">Explore Products</a></li>
-          <li class="nav-item">
-            <button class="btn btn-outline-dark btn-sm cart-toggle" type="button" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Open shopping cart">
-              Cart <span class="badge text-bg-dark ms-1" id="cartCount" aria-live="polite">0</span>
-            </button>
-          </li>
         </ul>
       </div>
     </div>
