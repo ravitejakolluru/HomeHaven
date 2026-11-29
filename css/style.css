@@ -12,7 +12,7 @@
 :root {
   --ink: #252923;
   --muted: #73766f;
-  --cream: #f5f3ed;
+  --cream: #ffffff;
   --accent: #b66b4b;
 }
 
@@ -279,11 +279,9 @@ h2 {
   font-weight: 600;
 }
 
-/* Our Story background:
-   Applies a very light warm background to the story section.
-*/
+/* Our Story section uses the same clean white background as the rest of the site. */
 .story-section {
-  background: #f8f7f3;
+  background: #ffffff;
 }
 
 /* Our Story image:
