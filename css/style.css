@@ -259,6 +259,26 @@ h2 {
   padding-top: 14px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.receipt-details {
+  display: grid;
+  grid-template-columns: minmax(110px, .7fr) 1.3fr;
+  gap: 8px 14px;
+}
+
+.receipt-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.receipt-details dt {
+  font-weight: 600;
+}
+
 /* Our Story background:
    Applies a very light warm background to the story section.
 */

@@ -142,15 +142,61 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close cart"></button>
         </div>
         <div class="modal-body">
-          <p id="cartEmptyMessage" class="text-muted mb-0">Your cart is empty.</p>
-          <ul class="list-group list-group-flush" id="cartItems"></ul>
-          <div class="cart-subtotal mt-3" id="cartSubtotalRow" hidden>
-            <span>Subtotal</span>
-            <strong id="cartSubtotal">₹0</strong>
+          <div id="cartContent">
+            <p id="cartEmptyMessage" class="text-muted mb-0">Your cart is empty.</p>
+            <ul class="list-group list-group-flush" id="cartItems"></ul>
+            <div class="cart-subtotal mt-3" id="cartSubtotalRow" hidden>
+              <span>Subtotal</span>
+              <strong id="cartSubtotal">₹0</strong>
+            </div>
           </div>
+          <form id="checkoutForm" hidden>
+            <div class="mb-3">
+              <label class="form-label" for="deliveryName">Full name</label>
+              <input class="form-control" id="deliveryName" name="name" autocomplete="name" minlength="2" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="deliveryPhone">Phone number</label>
+              <input class="form-control" id="deliveryPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="deliveryAddress">Delivery address</label>
+              <textarea class="form-control" id="deliveryAddress" name="address" rows="3" autocomplete="street-address" required></textarea>
+            </div>
+            <p class="small text-muted mb-0">Payment: cash on delivery. Demo checkout only; your details are not sent or saved, and no real order will be placed.</p>
+          </form>
+          <section class="order-receipt" id="orderReceipt" aria-live="polite" hidden>
+            <div class="alert alert-success">
+              <h3 class="h5 mb-1">Order booked successfully!</h3>
+              <p class="mb-0">Demo receipt only: no real order was submitted or saved.</p>
+            </div>
+            <dl class="receipt-details">
+              <dt>Order reference</dt>
+              <dd id="receiptOrderId"></dd>
+              <dt>Date</dt>
+              <dd id="receiptDate"></dd>
+              <dt>Name</dt>
+              <dd id="receiptName"></dd>
+              <dt>Phone</dt>
+              <dd id="receiptPhone"></dd>
+              <dt>Delivery address</dt>
+              <dd id="receiptAddress"></dd>
+              <dt>Payment</dt>
+              <dd>Cash on delivery</dd>
+            </dl>
+            <ul class="list-group list-group-flush" id="receiptItems"></ul>
+            <div class="cart-subtotal mt-3">
+              <span>Total</span>
+              <strong id="receiptTotal"></strong>
+            </div>
+          </section>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Continue shopping</button>
+          <button type="button" class="btn btn-outline-dark" id="continueShopping" data-bs-dismiss="modal">Continue shopping</button>
+          <button type="button" class="btn btn-outline-dark" id="backToCart" hidden>Back to cart</button>
+          <button type="button" class="btn btn-dark" id="buyNow" hidden>Buy Now</button>
+          <button type="submit" class="btn btn-dark" id="confirmOrder" form="checkoutForm" hidden>Confirm order</button>
+          <button type="button" class="btn btn-dark" id="closeReceipt" data-bs-dismiss="modal" hidden>Done</button>
         </div>
       </div>
     </div>

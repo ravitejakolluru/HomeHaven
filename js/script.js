@@ -27,11 +27,38 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 const cart = new Map();
 const cartCount = document.getElementById("cartCount");
+const cartModalTitle = document.getElementById("cartModalTitle");
+const cartContent = document.getElementById("cartContent");
 const cartItems = document.getElementById("cartItems");
 const cartEmptyMessage = document.getElementById("cartEmptyMessage");
 const cartSubtotal = document.getElementById("cartSubtotal");
 const cartSubtotalRow = document.getElementById("cartSubtotalRow");
 const cartMessage = document.getElementById("cartMessage");
+const checkoutForm = document.getElementById("checkoutForm");
+const deliveryName = document.getElementById("deliveryName");
+const deliveryPhone = document.getElementById("deliveryPhone");
+const deliveryAddress = document.getElementById("deliveryAddress");
+const orderReceipt = document.getElementById("orderReceipt");
+const receiptItems = document.getElementById("receiptItems");
+const buyNow = document.getElementById("buyNow");
+const continueShopping = document.getElementById("continueShopping");
+const backToCart = document.getElementById("backToCart");
+const confirmOrder = document.getElementById("confirmOrder");
+const closeReceipt = document.getElementById("closeReceipt");
+let checkoutStep = "cart";
+
+function showCheckoutStep(step) {
+  checkoutStep = step;
+  cartModalTitle.textContent = step === "cart" ? "Your cart" : step === "checkout" ? "Delivery details" : "Order receipt";
+  cartContent.hidden = step !== "cart";
+  checkoutForm.hidden = step !== "checkout";
+  orderReceipt.hidden = step !== "receipt";
+  continueShopping.hidden = step !== "cart";
+  buyNow.hidden = step !== "cart" || cart.size === 0;
+  backToCart.hidden = step !== "checkout";
+  confirmOrder.hidden = step !== "checkout";
+  closeReceipt.hidden = step !== "receipt";
+}
 
 function formatPrice(amount) {
   return `₹${amount.toLocaleString("en-IN")}`;
@@ -47,6 +74,7 @@ function renderCart() {
   cartSubtotalRow.hidden = items.length === 0;
   cartSubtotal.textContent = formatPrice(subtotal);
   cartItems.replaceChildren();
+  showCheckoutStep(checkoutStep);
 
   items.forEach((item) => {
     const row = document.createElement("li");
@@ -83,6 +111,10 @@ document.querySelectorAll(".cart-add-btn").forEach((button) => {
     const price = Number(button.dataset.price);
     const item = cart.get(name);
 
+    if (checkoutStep !== "cart") {
+      showCheckoutStep("cart");
+    }
+
     if (item) {
       item.quantity += 1;
     } else {
@@ -103,6 +135,65 @@ cartItems.addEventListener("click", (event) => {
   cart.delete(removeButton.dataset.removeProduct);
   renderCart();
   cartMessage.textContent = `${removeButton.dataset.removeProduct} removed from your cart.`;
+});
+
+buyNow.addEventListener("click", () => {
+  if (cart.size === 0) {
+    return;
+  }
+
+  checkoutForm.reset();
+  showCheckoutStep("checkout");
+  deliveryName.focus();
+});
+
+backToCart.addEventListener("click", () => {
+  showCheckoutStep("cart");
+});
+
+checkoutForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const fields = [deliveryName, deliveryPhone, deliveryAddress];
+  const emptyField = fields.find((field) => field.value.trim() === "");
+  if (emptyField) {
+    emptyField.setCustomValidity("Please complete this field.");
+    checkoutForm.reportValidity();
+    return;
+  }
+
+  const orderId = `HH-${Date.now()}`;
+  const orderDate = new Date();
+  const items = Array.from(cart.values()).map((item) => ({ ...item }));
+  const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  document.getElementById("receiptOrderId").textContent = orderId;
+  document.getElementById("receiptDate").textContent = orderDate.toLocaleString("en-IN");
+  document.getElementById("receiptName").textContent = deliveryName.value.trim();
+  document.getElementById("receiptPhone").textContent = deliveryPhone.value.trim();
+  document.getElementById("receiptAddress").textContent = deliveryAddress.value.trim();
+  document.getElementById("receiptTotal").textContent = formatPrice(total);
+  receiptItems.replaceChildren();
+
+  items.forEach((item) => {
+    const row = document.createElement("li");
+    row.className = "list-group-item d-flex justify-content-between gap-3";
+    const name = document.createElement("span");
+    name.textContent = `${item.name} × ${item.quantity}`;
+    const price = document.createElement("strong");
+    price.textContent = formatPrice(item.price * item.quantity);
+    row.append(name, price);
+    receiptItems.append(row);
+  });
+
+  cart.clear();
+  renderCart();
+  showCheckoutStep("receipt");
+  cartMessage.textContent = `Demo order ${orderId} booked successfully.`;
+});
+
+checkoutForm.querySelectorAll("input, textarea").forEach((field) => {
+  field.addEventListener("input", () => field.setCustomValidity(""));
 });
 
 /* Valid page routes:
