@@ -1,0 +1,318 @@
+/* Global reset:
+   * { } applies to every element. box-sizing keeps padding and borders
+   inside an element's declared width and height, preventing layout overflow.
+*/
+* {
+  box-sizing: border-box;
+}
+
+/* Theme variables:
+   Reusable colors declared on :root are available throughout the entire page.
+*/
+:root {
+  --ink: #252923;
+  --muted: #73766f;
+  --cream: #f5f3ed;
+  --accent: #b66b4b;
+}
+
+/* Base page typography:
+   Applies the main text color and font to everything inside <body>.
+*/
+body {
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Single-page navigation:
+   .site-page hides every page section; .active makes the selected page visible.
+*/
+.site-page {
+  display: none;
+}
+
+/* Active page animation:
+   The active section fades in and moves upward slightly when its route opens.
+*/
+.site-page.active {
+  display: block;
+  animation: pageIn .22s ease-out;
+}
+
+/* Active navigation link:
+   Highlights the navigation item that belongs to the currently open page.
+*/
+.nav-link.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Page entrance keyframes:
+   Defines the fade-and-slide values used by the pageIn animation.
+*/
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top navigation bar:
+   Adds vertical spacing around the links and logo.
+*/
+.navbar {
+  padding: 14px 0;
+}
+
+/* Brand/logo text:
+   Controls logo size, letter spacing, and default brand color.
+*/
+.navbar-brand {
+  font-size: 1.45rem;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+
+/* Accent part of the brand:
+   Colors the "Haven" <span> inside the HomeHaven navbar logo.
+*/
+.navbar-brand span {
+  color: var(--accent);
+}
+
+/* Main navigation links:
+   Sets the navigation link color and font size.
+*/
+.nav-link {
+  color: #555950;
+  font-size: .95rem;
+}
+
+/* Hero/header section:
+   Uses the cream background and provides spacious vertical padding.
+*/
+.hero {
+  background: var(--cream);
+  padding: 68px 0;
+}
+
+/* Small section labels:
+   Formats eyebrow text used above headings throughout the page.
+*/
+.eyebrow {
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+/* Main hero heading:
+   Uses a responsive size, tight line/letter spacing, and strong weight.
+*/
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.3rem);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+/* Accent text inside the hero heading:
+   Colors the highlighted words in the <span> element.
+*/
+h1 span {
+  color: var(--accent);
+}
+
+/* Hero paragraph:
+   Limits copy width, improves readability, and creates space below it.
+*/
+.hero-copy {
+  color: var(--muted);
+  max-width: 430px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+/* Hero image:
+   Makes the image fill its column, crops it to a fixed height, and rounds it slightly.
+*/
+.hero-image {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+/* Section heading text:
+   Applies a responsive size, tight letter spacing, and bold weight to h2 elements.
+*/
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+
+/* Collection heading description:
+   Limits the muted supporting text width beside the "Popular picks" heading.
+*/
+.section-heading p.text-muted {
+  max-width: 280px;
+}
+
+/* Product card container:
+   Gives each card equal stretch height inside its Bootstrap grid column.
+*/
+.product-card {
+  height: 100%;
+}
+
+/* Product card image:
+   Makes card images consistent in width and height and adds a subtle crop.
+*/
+.product-card>img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* Product name and price row:
+   Places the product details and price on opposite ends in a flexible row.
+*/
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  padding: 18px 0 12px;
+}
+
+/* Product name:
+   Styles the card title and removes extra default heading spacing.
+*/
+.product-info h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+/* Product category:
+   Uses a muted, smaller color for categories such as "Living room".
+*/
+.product-info p {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 0;
+}
+
+/* Product price:
+   Prevents the price from wrapping and uses a slightly smaller font.
+*/
+.product-info strong {
+  white-space: nowrap;
+  font-size: .95rem;
+}
+
+/* Add-to-wishlist button:
+   Sets compact button dimensions and a subtle corner radius.
+*/
+.add-btn {
+  font-size: .9rem;
+  border-radius: 2px;
+  padding: 10px;
+}
+
+/* Wishlist status message:
+   Gives feedback text a green color and reserves its line height.
+*/
+.wishlist-note {
+  color: #55734d;
+  min-height: 1.3em;
+}
+
+/* Our Story background:
+   Applies a very light warm background to the story section.
+*/
+.story-section {
+  background: #f8f7f3;
+}
+
+/* Our Story image:
+   Displays the story image at a consistent width and fixed height.
+*/
+.story-image {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* Story body copy:
+   :not(.eyebrow) excludes the eyebrow label and applies readable line spacing
+   plus a limited text width only to the story paragraph.
+*/
+.story-section p:not(.eyebrow) {
+  line-height: 1.9;
+  max-width: 480px;
+}
+
+/* Text-style story link:
+   Removes the normal link underline and replaces it with an accent border.
+*/
+.text-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 4px;
+}
+
+/* Contact panel:
+   Gives the contact callout a cream background and internal spacing.
+*/
+.contact-box {
+  background: var(--cream);
+  padding: 55px 20px;
+}
+
+/* Contact supporting text:
+   Centers the contact paragraph and controls the space around it.
+*/
+.contact-box p:not(.eyebrow) {
+  margin: 12px auto 24px;
+}
+
+/* Footer text:
+   Uses a slightly smaller font for the footer.
+*/
+footer {
+  font-size: .9rem;
+}
+
+/* Mobile layout adjustments:
+   Reduces large spacing and image heights on screens smaller than 768px.
+*/
+@media (max-width: 767px) {
+  .hero {
+    padding: 44px 0;
+  }
+
+  .hero-image {
+    height: 300px;
+  }
+
+  .product-card>img {
+    height: 240px;
+  }
+
+  .story-image {
+    height: 280px;
+  }
+}
