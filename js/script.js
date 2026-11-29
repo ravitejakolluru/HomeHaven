@@ -25,6 +25,86 @@ document.querySelectorAll(".add-btn").forEach((button) => {
 */
 document.getElementById("year").textContent = new Date().getFullYear();
 
+const cart = new Map();
+const cartCount = document.getElementById("cartCount");
+const cartItems = document.getElementById("cartItems");
+const cartEmptyMessage = document.getElementById("cartEmptyMessage");
+const cartSubtotal = document.getElementById("cartSubtotal");
+const cartSubtotalRow = document.getElementById("cartSubtotalRow");
+const cartMessage = document.getElementById("cartMessage");
+
+function formatPrice(amount) {
+  return `₹${amount.toLocaleString("en-IN")}`;
+}
+
+function renderCart() {
+  const items = Array.from(cart.values());
+  const itemCount = items.reduce((total, item) => total + item.quantity, 0);
+  const subtotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
+
+  cartCount.textContent = itemCount.toString();
+  cartEmptyMessage.hidden = items.length > 0;
+  cartSubtotalRow.hidden = items.length === 0;
+  cartSubtotal.textContent = formatPrice(subtotal);
+  cartItems.replaceChildren();
+
+  items.forEach((item) => {
+    const row = document.createElement("li");
+    row.className = "list-group-item d-flex justify-content-between align-items-center gap-3";
+
+    const details = document.createElement("div");
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+    const quantity = document.createElement("div");
+    quantity.className = "small text-muted";
+    quantity.textContent = `${formatPrice(item.price)} × ${item.quantity}`;
+    details.append(name, quantity);
+
+    const actions = document.createElement("div");
+    actions.className = "d-flex align-items-center gap-3";
+    const lineTotal = document.createElement("strong");
+    lineTotal.textContent = formatPrice(item.price * item.quantity);
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "btn btn-sm btn-outline-secondary";
+    removeButton.dataset.removeProduct = item.name;
+    removeButton.setAttribute("aria-label", `Remove ${item.name} from cart`);
+    removeButton.textContent = "Remove";
+    actions.append(lineTotal, removeButton);
+
+    row.append(details, actions);
+    cartItems.append(row);
+  });
+}
+
+document.querySelectorAll(".cart-add-btn").forEach((button) => {
+  button.addEventListener("click", () => {
+    const name = button.dataset.product;
+    const price = Number(button.dataset.price);
+    const item = cart.get(name);
+
+    if (item) {
+      item.quantity += 1;
+    } else {
+      cart.set(name, { name, price, quantity: 1 });
+    }
+
+    renderCart();
+    cartMessage.textContent = `${name} added to your cart.`;
+  });
+});
+
+cartItems.addEventListener("click", (event) => {
+  const removeButton = event.target.closest("[data-remove-product]");
+  if (!removeButton) {
+    return;
+  }
+
+  cart.delete(removeButton.dataset.removeProduct);
+  renderCart();
+  cartMessage.textContent = `${removeButton.dataset.removeProduct} removed from your cart.`;
+});
+
 /* Valid page routes:
    This set is used to reject unknown URLs and fall back to the home page.
 */

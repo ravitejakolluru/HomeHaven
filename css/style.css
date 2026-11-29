@@ -173,6 +173,15 @@ h2 {
   height: 100%;
 }
 
+.product-actions {
+  display: grid;
+  gap: 8px;
+}
+
+.cart-toggle {
+  white-space: nowrap;
+}
+
 /* Product card image:
    Makes card images consistent in width and height and adds a subtle crop.
 */
@@ -235,6 +244,19 @@ h2 {
 .wishlist-note {
   color: #55734d;
   min-height: 1.3em;
+}
+
+.cart-note {
+  color: #55734d;
+  min-height: 1.3em;
+  margin-bottom: 0;
+}
+
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #dee2e6;
+  padding-top: 14px;
 }
 
 /* Our Story background:

@@ -29,6 +29,11 @@
           <li class="nav-item"><a class="nav-link" href="#about" data-route="about">Our Story</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact" data-route="contact">Contact</a></li>
           <li class="nav-item"><a class="btn btn-dark btn-sm px-3" href="#collections" data-route="collections">Explore Products</a></li>
+          <li class="nav-item">
+            <button class="btn btn-outline-dark btn-sm cart-toggle" type="button" data-bs-toggle="modal" data-bs-target="#cartModal" aria-label="Open shopping cart">
+              Cart <span class="badge text-bg-dark ms-1" id="cartCount" aria-live="polite">0</span>
+            </button>
+          </li>
         </ul>
       </div>
     </div>
@@ -68,28 +73,37 @@
           <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80" alt="Modern sofa">
           <!-- product-info keeps the name/category and price together. -->
           <div class="product-info"><div><h3>Cloud Comfort Sofa</h3><p>Living room</p></div><strong>₹32,499</strong></div>
-          <!-- data-product supplies the product name to script.js. -->
-          <button class="btn btn-outline-dark w-100 add-btn" data-product="Cloud Comfort Sofa">Add to wishlist</button>
+          <div class="product-actions">
+            <button class="btn btn-dark w-100 cart-add-btn" type="button" data-product="Cloud Comfort Sofa" data-price="32499">Add to cart</button>
+            <button class="btn btn-outline-dark w-100 add-btn" type="button" data-product="Cloud Comfort Sofa">Add to wishlist</button>
+          </div>
         </article>
       </div>
       <div class="col-sm-6 col-lg-4">
         <article class="product-card">
           <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?auto=format&fit=crop&w=900&q=80" alt="Wooden dining table">
           <div class="product-info"><div><h3>Oak Dining Table</h3><p>Dining</p></div><strong>₹18,900</strong></div>
-          <button class="btn btn-outline-dark w-100 add-btn" data-product="Oak Dining Table">Add to wishlist</button>
+          <div class="product-actions">
+            <button class="btn btn-dark w-100 cart-add-btn" type="button" data-product="Oak Dining Table" data-price="18900">Add to cart</button>
+            <button class="btn btn-outline-dark w-100 add-btn" type="button" data-product="Oak Dining Table">Add to wishlist</button>
+          </div>
         </article>
       </div>
       <div class="col-sm-6 col-lg-4">
         <article class="product-card">
           <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80" alt="Table lamp">
           <div class="product-info"><div><h3>Soft Glow Lamp</h3><p>Lighting</p></div><strong>₹2,450</strong></div>
-          <button class="btn btn-outline-dark w-100 add-btn" data-product="Soft Glow Lamp">Add to wishlist</button>
+          <div class="product-actions">
+            <button class="btn btn-dark w-100 cart-add-btn" type="button" data-product="Soft Glow Lamp" data-price="2450">Add to cart</button>
+            <button class="btn btn-outline-dark w-100 add-btn" type="button" data-product="Soft Glow Lamp">Add to wishlist</button>
+          </div>
         </article>
       </div>
     </div>
     <!-- wishlistMessage receives text when a product button is clicked.
          aria-live politely announces the update to assistive technology. -->
     <p class="wishlist-note mt-3" id="wishlistMessage" aria-live="polite"></p>
+    <p class="cart-note" id="cartMessage" role="status" aria-live="polite"></p>
   </section>
 
   <!-- About page: uses a two-column story layout on medium and larger screens. -->
@@ -120,6 +134,28 @@
     </div>
   </section>
 
+  <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="cartModalTitle">Your cart</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close cart"></button>
+        </div>
+        <div class="modal-body">
+          <p id="cartEmptyMessage" class="text-muted mb-0">Your cart is empty.</p>
+          <ul class="list-group list-group-flush" id="cartItems"></ul>
+          <div class="cart-subtotal mt-3" id="cartSubtotalRow" hidden>
+            <span>Subtotal</span>
+            <strong id="cartSubtotal">₹0</strong>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Continue shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer: appears on every page and uses Bootstrap spacing utilities. -->
   <footer class="py-4 border-top">
     <div class="container d-flex flex-wrap justify-content-between gap-2">
@@ -129,7 +165,7 @@
   </footer>
   <!-- Bootstrap JavaScript enables the mobile navbar collapse and other components. -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Custom page switching and wishlist JavaScript. -->
+  <!-- Custom page switching, wishlist, and shopping cart JavaScript. -->
   <script src="js/script.js"></script>
 </body>
 </html>
