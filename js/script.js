@@ -13,10 +13,10 @@ document.querySelectorAll(".add-btn").forEach((button) => {
     const productName = button.dataset.product;
 
     // Show which product was added and visually mark the button as selected.
-    wishlistMessage.textContent = `${productName} added to your wishlist.`;
-    button.textContent = "Added";
-    button.classList.remove("btn-outline-dark");
-    button.classList.add("btn-dark");
+    wishlistMessage.textContent = `${productName} saved for later.`;
+    button.textContent = "Saved";
+    button.setAttribute("aria-pressed", "true");
+    button.classList.add("is-saved");
   });
 });
 

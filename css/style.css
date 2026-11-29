@@ -12,8 +12,8 @@
 :root {
   --ink: #252923;
   --muted: #73766f;
-  --cream: #ffffff;
-  --accent: #b66b4b;
+  --page-bg: #ffffff;
+  --accent: #a45d43;
 }
 
 /* Base page typography:
@@ -22,6 +22,7 @@
 body {
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
 }
 
 /* Single-page navigation:
@@ -73,8 +74,9 @@ body {
    Controls logo size, letter spacing, and default brand color.
 */
 .navbar-brand {
-  font-size: 1.45rem;
-  letter-spacing: -1px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  letter-spacing: -.5px;
   color: var(--ink);
 }
 
@@ -93,12 +95,10 @@ body {
   font-size: .95rem;
 }
 
-/* Hero/header section:
-   Uses the cream background and provides spacious vertical padding.
-*/
+/* Hero/header section: white background with generous breathing room. */
 .hero {
-  background: var(--cream);
-  padding: 68px 0;
+  background: var(--page-bg);
+  padding: 76px 0;
 }
 
 /* Small section labels:
@@ -106,9 +106,9 @@ body {
 */
 .eyebrow {
   color: var(--accent);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .2px;
   margin-bottom: 14px;
 }
 
@@ -116,10 +116,11 @@ body {
    Uses a responsive size, tight line/letter spacing, and strong weight.
 */
 h1 {
-  font-size: clamp(2.5rem, 5vw, 4.3rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
   line-height: 1.08;
-  letter-spacing: -2px;
-  font-weight: 700;
+  letter-spacing: -1.4px;
+  font-weight: 400;
   margin-bottom: 22px;
 }
 
@@ -154,9 +155,10 @@ h1 span {
    Applies a responsive size, tight letter spacing, and bold weight to h2 elements.
 */
 h2 {
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(1.8rem, 3vw, 2.5rem);
-  letter-spacing: -1px;
-  font-weight: 700;
+  letter-spacing: -.5px;
+  font-weight: 400;
 }
 
 /* Collection heading description:
@@ -174,8 +176,38 @@ h2 {
 }
 
 .product-actions {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-add-btn {
+  flex: 1;
+  border-radius: 2px;
+  padding: 10px 12px;
+}
+
+.cart-add-btn:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.add-btn {
+  flex: 0 0 auto;
+  border: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  padding: 8px 0;
+}
+
+.add-btn:hover,
+.add-btn:focus-visible {
+  color: var(--accent);
+}
+
+.add-btn.is-saved {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .cart-toggle {
@@ -189,7 +221,7 @@ h2 {
   width: 100%;
   height: 280px;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 /* Product name and price row:
@@ -208,7 +240,7 @@ h2 {
 */
 .product-info h3 {
   font-size: 1.08rem;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 5px;
 }
 
@@ -227,15 +259,6 @@ h2 {
 .product-info strong {
   white-space: nowrap;
   font-size: .95rem;
-}
-
-/* Add-to-wishlist button:
-   Sets compact button dimensions and a subtle corner radius.
-*/
-.add-btn {
-  font-size: .9rem;
-  border-radius: 2px;
-  padding: 10px;
 }
 
 /* Wishlist status message:
@@ -291,7 +314,7 @@ h2 {
   width: 100%;
   height: 380px;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 /* Story body copy:
@@ -314,12 +337,10 @@ h2 {
   padding-bottom: 4px;
 }
 
-/* Contact panel:
-   Gives the contact callout a cream background and internal spacing.
-*/
+/* Contact panel: simple white background with internal spacing. */
 .contact-box {
-  background: var(--cream);
-  padding: 55px 20px;
+  background: var(--page-bg);
+  padding: 48px 20px;
 }
 
 /* Contact supporting text:
